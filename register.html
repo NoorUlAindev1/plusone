@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="plusoneApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusOne - Create your workspace</title>
+     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register-style.css">
+</head>
+
+<body ng-controller="RegisterController">
+
+<div class="screen">
+
+    <!-- LEFT PANEL -->
+    <aside class="panel-brand">
+        <div class="panel-brand__grain"></div>
+
+        <div class="panel-brand__top">
+            <div class="logo">
+                <span class="logo__mark">+1</span>
+                <span class="logo__word">PlusOne</span>
+            </div>
+        </div>
+
+        <div class="panel-brand__mid">
+            <p class="eyebrow">Restaurant Operating System</p>
+            <h1 class="headline">
+                The complete<br>
+                ecosystem for<br>
+                restaurants
+            </h1>
+
+            <!-- Brand illustration -->
+            <svg class="brand-illustration" width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="62" rx="52" ry="10" fill="rgba(228,87,46,0.12)"/>
+                <circle cx="60" cy="40" r="26" stroke="rgba(250,246,240,0.55)" stroke-width="2"/>
+                <circle cx="60" cy="40" r="17" stroke="rgba(228,87,46,0.85)" stroke-width="2"/>
+                <path d="M22 24c0-4 3-7 3-12M30 24c0-4 2-7 2-12M38 24c0-4 3-7 3-12" stroke="rgba(250,246,240,0.4)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M96 30v20a4 4 0 0 0 4 4" stroke="rgba(250,246,240,0.55)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <p class="subhead">
+                Front of house, kitchen, inventory, and delivery —
+                one connected platform for every service.
+            </p>
+
+            <ul class="feature-list">
+                <li><span class="feature-dot"></span> 14-day free trial · no card required</li>
+                <li><span class="feature-dot"></span> Pakistan &amp; global pricing</li>
+                <li><span class="feature-dot"></span> Cancel anytime during trial</li>
+            </ul>
+        </div>
+
+        <div class="panel-brand__bottom">
+            <p class="quote">"Built for the floor, not just the back office."</p>
+        </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="panel-form">
+
+        <div class="reg-card">
+
+            <div class="reg-card__logo">
+                <span class="card__logo-mark">+1</span>
+                <span class="card__logo-word">PlusOne</span>
+            </div>
+
+            <!-- STEP TITLES -->
+            <div ng-show="step === 1">
+                <h2 class="reg-title">Create your workspace</h2>
+                <p class="reg-subtitle">Start your free trial — no credit card required.</p>
+            </div>
+            <div ng-show="step === 2">
+                <h2 class="reg-title">Tell us about your restaurant</h2>
+                <p class="reg-subtitle">We'll tailor your setup to your location and service style.</p>
+            </div>
+            <div ng-show="step === 3">
+                <h2 class="reg-title">Choose how you want to grow</h2>
+                <p class="reg-subtitle">Pick a plan now. You can change it anytime during trial.</p>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress">
+                <div class="progress__bar">
+                    <div class="progress__fill" ng-style="{width: ((step-1)/2*100) + '%'}"></div>
+                </div>
+                <div class="progress__steps">
+                    <div class="progress__step" ng-class="{'progress__step--active': step >= 1}">
+                        <span class="progress__circle">1</span> Account
+                    </div>
+                    <div class="progress__step" ng-class="{'progress__step--active': step >= 2}">
+                        <span class="progress__circle">2</span> Business
+                    </div>
+                    <div class="progress__step" ng-class="{'progress__step--active': step >= 3}">
+                        <span class="progress__circle">3</span> Plan
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== STEP 1: ACCOUNT ===================== -->
+            <form ng-show="step === 1" ng-submit="goNext()" novalidate>
+
+                <div class="field-group">
+                    <label class="field-label">Your name</label>
+                    <input type="text" class="input" placeholder="Full name" ng-model="data.fullName">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">
+                        Work email <span class="field-label__hint">your login</span>
+                    </label>
+                    <input type="email" class="input" placeholder="you@restaurant.com" ng-model="data.email">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <div class="input-wrap">
+                        <input type="{{showPassword ? 'text' : 'password'}}" class="input" placeholder="At least 8 characters" ng-model="data.password">
+                        <button type="button" class="input-toggle" ng-click="showPassword = !showPassword">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Confirm password</label>
+                    <div class="input-wrap">
+                        <input type="{{showConfirmPassword ? 'text' : 'password'}}" class="input" placeholder="Repeat password" ng-model="data.confirmPassword">
+                        <button type="button" class="input-toggle" ng-click="showConfirmPassword = !showConfirmPassword">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="reg-error" ng-if="errorMessage">{{errorMessage}}</p>
+
+                <div class="reg-actions reg-actions--end">
+                    <button type="submit" class="btn btn--primary">Continue</button>
+                </div>
+
+                <p class="reg-login-link">
+                    Already have an account? <a href="index.html" class="link">Log in</a>
+                </p>
+            </form>
+
+            <!-- ===================== STEP 2: BUSINESS ===================== -->
+            <form ng-show="step === 2" ng-submit="goNext()" novalidate>
+
+                <div class="field-group">
+                    <label class="field-label">Restaurant / business name</label>
+                    <input type="text" class="input" placeholder="e.g. Shahi Restaurant" ng-model="data.businessName">
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label">City</label>
+                        <input type="text" class="input" placeholder="Karachi" ng-model="data.city">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Country</label>
+                        <select class="input" ng-model="data.country">
+                            <option value="Pakistan">Pakistan</option>
+                            <option value="Ireland">Ireland</option>
+                            <option value="UAE">UAE</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Phone number</label>
+                    <div class="phone-wrap">
+                        <span class="phone-code">{{countryCodes[data.country] || '+__'}}</span>
+                        <input type="tel" class="input" placeholder="300 1234567" ng-model="data.phone">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Business type</label>
+                    <select class="input" ng-model="data.businessType">
+                        <option value="Restaurant">Restaurant</option>
+                        <option value="Retail">Retail</option>
+                        <option value="Banquet Hall">Banquet Hall</option>
+                        <option value="Cafe">Cafe</option>
+                    </select>
+                </div>
+
+                <p class="reg-error" ng-if="errorMessage">{{errorMessage}}</p>
+
+                <div class="reg-actions">
+                    <button type="button" class="btn btn--secondary" ng-click="goBack()">Back</button>
+                    <button type="submit" class="btn btn--primary">Continue</button>
+                </div>
+            </form>
+
+            <!-- ===================== STEP 3: PLAN ===================== -->
+            <form ng-show="step === 3" ng-submit="finish()" novalidate>
+
+                <div class="billing-toggle">
+                    <button type="button"
+                            class="billing-toggle__btn"
+                            ng-class="{'billing-toggle__btn--active': billing === 'monthly'}"
+                            ng-click="billing = 'monthly'">
+                        Monthly
+                    </button>
+                    <button type="button"
+                            class="billing-toggle__btn"
+                            ng-class="{'billing-toggle__btn--active': billing === 'annual'}"
+                            ng-click="billing = 'annual'">
+                        Annual <span class="billing-toggle__badge">-20%</span>
+                    </button>
+                </div>
+
+                <div class="plan-list">
+                    <div class="plan-card"
+                         ng-repeat="plan in plans track by $index"
+                         ng-class="{'plan-card--selected': data.selectedPlan === plan.name}"
+                         ng-click="data.selectedPlan = plan.name">
+
+                        <div class="plan-card__header">
+                            <div>
+                                <span class="plan-card__name">{{plan.name}}</span>
+                                <span class="plan-card__badge" ng-if="plan.popular">MOST POPULAR</span>
+                            </div>
+                            <span class="plan-card__radio" ng-class="{'plan-card__radio--checked': data.selectedPlan === plan.name}"></span>
+                        </div>
+
+                        <p class="plan-card__price">
+                            Rs {{billing === 'monthly' ? plan.priceMonthly : plan.priceAnnual}}
+                            <span class="plan-card__period">/mo · branch</span>
+                        </p>
+
+                        <ul class="plan-card__features">
+                            <li ng-repeat="feature in plan.features">✓ {{feature}}</li>
+                        </ul>
+
+                        <p class="plan-card__trial" ng-if="plan.trial">14-day free trial</p>
+                    </div>
+                </div>
+
+                <label class="terms-check">
+                    <input type="checkbox" ng-model="data.agreedToTerms">
+                    <span>I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a>.</span>
+                </label>
+
+                <p class="reg-error" ng-if="errorMessage">{{errorMessage}}</p>
+
+                <div class="reg-actions">
+                    <button type="button" class="btn btn--secondary" ng-click="goBack()" ng-disabled="isSubmitting">Back</button>
+                    <button type="submit" class="btn btn--primary" ng-disabled="isSubmitting">
+                        {{isSubmitting ? 'Creating your workspace…' : 'Start free trial'}}
+                    </button>
+                </div>
+            </form>
+
+        </div>
+
+        <p class="version">© 2026 PlusOne POS</p>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+<script src="register-controller.js">
+</script>
+<script>  
+window.addEventListener("DOMContentLoaded", function () {
+        document.body.style.opacity = "1";
+    });</script>
+
+</body>
+</html>

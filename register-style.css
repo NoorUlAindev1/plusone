@@ -1,0 +1,451 @@
+body {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.reg-card,
+.reg-card *,
+.reg-card *::before,
+.reg-card *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Registration eyebrow & feature list ---------- */
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(228, 87, 46, 0.85);
+  margin: 0 0 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.panel-brand__mid .headline { font-size: 1.9rem; }
+
+.brand-illustration {
+  margin: 1.1rem 0 1.3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: rgba(250, 246, 240, 0.75);
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+
+/* ---------- Registration Card ---------- */
+
+.reg-card {
+  width: 100%;
+  max-width: 25rem;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.3rem 1.6rem;
+  box-shadow:
+    0 24px 40px -16px rgba(28, 27, 26, 0.22),
+    0 8px 18px -10px rgba(28, 27, 26, 0.14);
+  /* Card can now scroll internally instead of getting clipped by the
+     viewport on taller steps (e.g. the 3-plan list on step 3). Scrolling
+     still works, the scrollbar itself is just hidden. */
+  max-height: 94vh;
+  overflow-y: auto;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* old Edge/IE */
+}
+
+.reg-card::-webkit-scrollbar {
+  display: none;               /* Chrome, Safari, new Edge */
+}
+
+.reg-card__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.reg-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0 0 0.2rem;
+  color: var(--ink);
+}
+
+.reg-subtitle {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- Progress bar ---------- */
+
+.progress { margin-bottom: 1rem; }
+
+.progress__bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.7rem;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--ember);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress__steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress__step {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.progress__step--active { color: var(--ink); font-weight: 600; }
+
+.progress__circle {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.progress__step--active .progress__circle {
+  background: var(--ember);
+  color: #fff;
+}
+
+/* ---------- Form fields ---------- */
+
+.field-group { margin-bottom: 0.7rem; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.28rem;
+}
+
+.field-label__hint {
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+
+.input {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 0.5rem 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.12);
+}
+
+select.input { cursor: pointer; }
+
+.input-wrap { position: relative; }
+
+.input-wrap .input { padding-right: 2.3rem; }
+
+.input-toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.input-toggle svg { width: 16px; height: 16px; }
+
+.phone-wrap {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.phone-wrap .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.phone-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.reg-error {
+  font-size: 0.76rem;
+  color: var(--ember-dark);
+  margin: -0.2rem 0 0.6rem;
+}
+
+.reg-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.reg-actions--end { justify-content: flex-end; }
+
+.reg-actions .btn { width: auto; padding: 0.55rem 1.4rem; font-size: 0.86rem; }
+
+.btn--secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.btn--secondary:hover { background: var(--line); }
+
+.reg-login-link {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.9rem;
+}
+
+/* ---------- Billing toggle ---------- */
+
+.billing-toggle {
+  display: inline-flex;
+  background: var(--paper);
+  border-radius: 9px;
+  padding: 0.2rem;
+  margin: 0 auto 0.9rem;
+  gap: 0.2rem;
+}
+
+.billing-toggle__btn {
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.billing-toggle__btn--active {
+  background: var(--ember);
+  color: #fff;
+}
+
+.billing-toggle__badge {
+  font-size: 0.66rem;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.08rem 0.35rem;
+  border-radius: 5px;
+}
+
+/* ---------- Plan cards ---------- */
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.plan-card {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plan-card--selected {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.1);
+}
+
+.plan-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.plan-card__name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin-right: 0.5rem;
+}
+
+.plan-card__badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: var(--ember);
+  color: #fff;
+  padding: 0.13rem 0.4rem;
+  border-radius: 5px;
+  letter-spacing: 0.02em;
+}
+
+.plan-card__radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.plan-card__radio--checked {
+  border-color: var(--ember);
+  background: var(--ember);
+}
+
+.plan-card__radio--checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.65rem;
+}
+
+.plan-card__price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0.15rem 0 0.45rem;
+}
+
+.plan-card__period {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.plan-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.plan-card__trial {
+  font-size: 0.72rem;
+  color: #2e8b57;
+  font-weight: 600;
+  margin: 0.4rem 0 0;
+}
+
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.terms-check input { margin-top: 0.18rem; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .panel-brand { display: none; }
+  .panel-form { min-height: 100vh; padding: 1.5rem 1.1rem; }
+  .reg-card { padding: 1.2rem 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  .field-row { grid-template-columns: 1fr; }
+  .plan-card__features { grid-template-columns: 1fr; }
+  .reg-actions { flex-direction: column-reverse; }
+  .reg-actions .btn { width: 100%; }
+}
+
+@media (max-height: 800px) {
+  .reg-card { padding: 1rem 1.5rem; }
+  .field-group { margin-bottom: 0.55rem; }
+  .progress { margin-bottom: 0.75rem; }
+}
+
+@media (max-height: 700px) {
+  .plan-list { gap: 0.4rem; }
+  .plan-card { padding: 0.55rem 0.85rem; }
+  .plan-card__price { margin: 0.1rem 0 0.3rem; }
+}

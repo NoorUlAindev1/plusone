@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="plusoneApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusOne - Dashboard</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Dashboard style.css">
+</head>
+
+<body ng-controller="DashboardController">
+
+<div class="dash-screen">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+
+        <div class="sidebar__logo">
+            <span class="logo__mark">+1</span>
+            <span class="logo__word">PlusOne</span>
+        </div>
+
+        <nav class="sidebar__nav">
+            <button class="sidebar__item"
+                    ng-repeat="item in navItems"
+                    ng-class="{'sidebar__item--active': activePage === item.key}"
+                    ng-click="navigateTo(item)">
+
+                <span class="sidebar__icon" ng-switch="item.icon">
+                    <svg ng-switch-when="grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <svg ng-switch-when="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <svg ng-switch-when="receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18l-3-2-3 2-3-2-3 2-3-2-1 2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    <svg ng-switch-when="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg>
+                    <svg ng-switch-when="box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/></svg>
+                    <svg ng-switch-when="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </span>
+
+                <span class="sidebar__label">{{item.label}}</span>
+            </button>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="sidebar__user">
+                <span class="sidebar__user-name">{{currentUser.name}}</span>
+                <span class="sidebar__user-business">{{currentUser.businessName}}</span>
+            </div>
+            <button class="sidebar__logout" ng-click="logout()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="dash-content">
+
+        <header class="dash-header">
+            <div>
+                <h1 class="dash-header__title">Welcome back, {{currentUser.name}}</h1>
+                <p class="dash-header__subtitle">Here's what's happening at {{currentUser.businessName}} today.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card" ng-repeat="stat in stats" ng-class="'stat-card--' + stat.icon">
+                <span class="stat-card__icon" ng-switch="stat.icon">
+                    <svg ng-switch-when="sales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <svg ng-switch-when="orders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18l-3-2-3 2-3-2-3 2-3-2-1 2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    <svg ng-switch-when="tables" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="4" rx="1"/><line x1="6" y1="13" x2="6" y2="20"/><line x1="18" y1="13" x2="18" y2="20"/></svg>
+                    <svg ng-switch-when="stock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/></svg>
+                </span>
+                <span class="stat-card__label">{{stat.label}}</span>
+                <span class="stat-card__value">{{stat.value}}</span>
+            </div>
+        </section>
+
+        <section class="quick-links">
+            <h2 class="quick-links__title">Quick actions</h2>
+            <div class="quick-links__grid">
+                <button class="quick-link-card quick-link-card--menu" ng-click="navigateTo({key: 'menu', page: 'menu.html'})">
+                    <span class="quick-link-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </span>
+                    <span class="quick-link-card__text">
+                        <span class="quick-link-card__title">Open Menu</span>
+                        <span class="quick-link-card__desc">Start taking orders</span>
+                    </span>
+                    <span class="quick-link-card__arrow">→</span>
+                </button>
+                <button class="quick-link-card quick-link-card--orders" ng-click="navigateTo({key: 'orders', page: 'orders.html'})">
+                    <span class="quick-link-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18l-3-2-3 2-3-2-3 2-3-2-1 2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    </span>
+                    <span class="quick-link-card__text">
+                        <span class="quick-link-card__title">View Orders</span>
+                        <span class="quick-link-card__desc">Track active & past orders</span>
+                    </span>
+                    <span class="quick-link-card__arrow">→</span>
+                </button>
+                <button class="quick-link-card quick-link-card--reports" ng-click="navigateTo({key: 'reports', page: 'reports.html'})">
+                    <span class="quick-link-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg>
+                    </span>
+                    <span class="quick-link-card__text">
+                        <span class="quick-link-card__title">View Reports</span>
+                        <span class="quick-link-card__desc">Sales & performance insights</span>
+                    </span>
+                    <span class="quick-link-card__arrow">→</span>
+                </button>
+                <button class="quick-link-card quick-link-card--inventory" ng-click="navigateTo({key: 'inventory', page: 'inventory.html'})">
+                    <span class="quick-link-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/></svg>
+                    </span>
+                    <span class="quick-link-card__text">
+                        <span class="quick-link-card__title">Manage Inventory</span>
+                        <span class="quick-link-card__desc">Stock levels & suppliers</span>
+                    </span>
+                    <span class="quick-link-card__arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+<script src="Dashboard controller.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+    document.body.style.opacity = "1";
+});
+</script>
+
+</body>
+</html>

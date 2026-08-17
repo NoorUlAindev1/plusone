@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="plusoneApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusOne - Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body ng-controller="MenuController">
+
+<div class="menu-screen">
+
+    <!-- ===================== TOP SECTION TABS ===================== -->
+    <div class="section-tabs">
+        <button class="section-nav-arrow" aria-label="scroll left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+
+        <button class="section-tab"
+                ng-repeat="section in sections"
+                ng-class="{'section-tab--active': activeSection.sectionId === section.sectionId}"
+                ng-click="selectSection(section)">
+            {{section.sectionName}}
+        </button>
+
+        <button class="section-nav-arrow" aria-label="scroll right">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="menu-body">
+
+        <!-- ===================== LEFT: QUICK ADD + ORDER PANEL ===================== -->
+        <aside class="order-panel">
+
+            <div class="quick-add">
+                <div class="quick-add__header">
+                    <span>⚡ Quick Add</span>
+                </div>
+
+                <div class="quick-add__search">
+                    <input type="text"
+                           placeholder="Search by name or code..."
+                           ng-model="searchQuery"
+                           ng-change="searchMenu()">
+                </div>
+
+                <div class="quick-add__row">
+                    <input type="text"
+                           class="quick-add__code"
+                           placeholder="Code"
+                           ng-model="quickCode"
+                           ng-keyup="$event.key === 'Enter' && addByCode()">
+                    <button class="btn-add" ng-click="addByCode()">+ Add</button>
+                </div>
+            </div>
+
+            <div class="order-list" ng-if="orderItems.length">
+                <div class="order-row" ng-repeat="item in orderItems">
+                    <div class="order-row__info">
+                        <span class="order-row__name">{{item.menuName}}</span>
+                        <span class="order-row__price">PKR {{item.menuPrice.toFixed(2)}}</span>
+                    </div>
+                    <div class="order-row__qty">
+                        <button ng-click="decreaseQty(item)">−</button>
+                        <span>{{item.quantity}}</span>
+                        <button ng-click="increaseQty(item)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-empty" ng-if="!orderItems.length">
+                <p class="order-empty__icon">🍽</p>
+                <p class="order-empty__title">No items on this order</p>
+                <p class="order-empty__subtitle">Select dishes from the menu to begin</p>
+            </div>
+
+            <div class="order-footer">
+                <button class="btn-quick-bill" ng-disabled="!orderItems.length">
+                    Quick Bill &nbsp; PKR {{orderTotal().toFixed(2)}}
+                </button>
+                <button class="btn-cancel" ng-click="cancelOrder()">Cancel</button>
+            </div>
+        </aside>
+
+        <!-- ===================== RIGHT: CATEGORY TABS + ITEM GRID ===================== -->
+        <main class="menu-content">
+
+            <div class="category-tabs">
+                <button class="category-tab"
+                        ng-repeat="category in categories"
+                        ng-class="{'category-tab--active': activeCategory.categoryId === category.categoryId}"
+                        ng-click="selectCategory(category)">
+                    {{category.categoryName}}
+                </button>
+            </div>
+
+            <p class="loading-text" ng-if="loading">Loading menu...</p>
+            <p class="error-text" ng-if="errorMessage">{{errorMessage}}</p>
+
+            <div class="item-grid" ng-if="!loading">
+                <div class="item-card" ng-repeat="item in filteredItems" ng-click="addToOrder(item)">
+                    <span class="item-card__name">{{item.menuName}}</span>
+                    <div class="item-card__footer">
+                        <span class="item-card__info">ⓘ</span>
+                        <span class="item-card__price">PKR {{item.discountedMenuPrice.toFixed(2)}}</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================== BOTTOM: ORDER TYPE ===================== -->
+    <div class="order-type-bar">
+        <button class="order-type-btn"
+                ng-class="{'order-type-btn--active': orderType === 'Dine In'}"
+                ng-click="setOrderType('Dine In')">
+            🍴 Dine In
+        </button>
+        <button class="order-type-btn"
+                ng-class="{'order-type-btn--active': orderType === 'Takeaway'}"
+                ng-click="setOrderType('Takeaway')">
+            🛍 Takeaway
+        </button>
+        <button class="order-type-btn"
+                ng-class="{'order-type-btn--active': orderType === 'Delivery'}"
+                ng-click="setOrderType('Delivery')">
+            🛵 Delivery
+        </button>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="menu-controller.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+    document.body.style.opacity = "1";
+});
+</script>
+
+</body>
+</html>

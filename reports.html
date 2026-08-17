@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="plusoneApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusOne - Reports</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body ng-controller="ReportsController">
+
+<div class="reports-screen">
+
+    <!-- ===================== LANDING: REPORT CARDS ===================== -->
+    <div ng-if="view === 'list'">
+
+        <div class="category-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><line x1="9" y1="9" x2="9" y2="13"/><line x1="15" y1="9" x2="15" y2="13"/></svg>
+            <span>FINANCIAL</span>
+        </div>
+
+        <div class="report-grid">
+            <button class="report-card"
+                    ng-repeat="card in reportCards"
+                    ng-class="{'report-card--disabled': !card.enabled}"
+                    ng-click="openReport(card)">
+
+                <span class="report-card__icon" ng-class="'report-card__icon--' + card.icon">
+                    <svg ng-if="card.icon === 'bank'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><line x1="9" y1="9" x2="9" y2="13"/><line x1="15" y1="9" x2="15" y2="13"/></svg>
+                    <svg ng-if="card.icon === 'trend'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <svg ng-if="card.icon === 'dollar'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <svg ng-if="card.icon === 'chart'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/></svg>
+                </span>
+
+                <span class="report-card__text">
+                    <span class="report-card__title">{{card.title}}</span>
+                    <span class="report-card__desc">{{card.desc}}</span>
+                </span>
+
+                <span class="report-card__arrow" ng-if="card.enabled">→</span>
+                <span class="report-card__soon" ng-if="!card.enabled">Coming soon</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== BUSINESS EXPENSES & SALE ===================== -->
+    <div ng-if="view === 'sale-expenses'" class="report-detail">
+
+        <div class="report-detail__header">
+            <button class="back-btn" ng-click="backToList()">← Back to reports</button>
+            <h1>Business Expenses & Sale</h1>
+            <p class="report-detail__subtitle">Daily P&L — Revenue vs cost, all time</p>
+        </div>
+
+        <div class="range-tabs">
+            <button ng-repeat="opt in saleRangeOptions"
+                    ng-class="{'range-tabs__btn--active': activeSaleRange === opt.key}"
+                    class="range-tabs__btn"
+                    ng-click="setSaleExpensesRange(opt.key)">
+                {{opt.label}}
+            </button>
+        </div>
+
+        <p class="loading-text" ng-if="loading">Loading report...</p>
+        <p class="error-text" ng-if="errorMessage">{{errorMessage}}</p>
+
+        <div ng-if="!loading && saleExpenseSummary">
+
+            <p class="loss-alert" ng-if="saleExpenseSummary.hasLossDay">
+                ⚠ Loss day in this period. Review expenses immediately.
+            </p>
+
+            <div class="summary-row">
+                <div class="summary-box summary-box--revenue">
+                    <span class="summary-box__label">TOTAL REVENUE</span>
+                    <span class="summary-box__value">PKR {{saleExpenseSummary.totalRevenue.toFixed(2)}}</span>
+                </div>
+                <div class="summary-box summary-box--expense">
+                    <span class="summary-box__label">TOTAL EXPENSES</span>
+                    <span class="summary-box__value">PKR {{saleExpenseSummary.totalExpenses.toFixed(2)}}</span>
+                </div>
+                <div class="summary-box" ng-class="saleExpenseSummary.netEarnings < 0 ? 'summary-box--loss' : 'summary-box--profit'">
+                    <span class="summary-box__label">NET EARNINGS</span>
+                    <span class="summary-box__value">PKR {{saleExpenseSummary.netEarnings.toFixed(2)}}</span>
+                </div>
+                <div class="summary-box summary-box--muted">
+                    <span class="summary-box__label">AVG DAILY EARNINGS</span>
+                    <span class="summary-box__value">PKR {{saleExpenseSummary.avgDaily.toFixed(2)}}</span>
+                </div>
+                <div class="summary-box summary-box--warn">
+                    <span class="summary-box__label">EXPENSE RATIO</span>
+                    <span class="summary-box__value">{{saleExpenseSummary.expenseRatio.toFixed(1)}}%</span>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <p class="chart-card__title">Revenue vs Expenses Trend</p>
+                <div class="chart-legend">
+                    <span class="legend-dot legend-dot--revenue"></span> Revenue
+                    <span class="legend-dot legend-dot--expense"></span> Expenses
+                </div>
+                <div class="bar-chart">
+                    <div class="bar-chart__col" ng-repeat="row in saleExpenseRows" title="{{row.dateString}}">
+                        <div class="bar-chart__bars">
+                            <div class="bar bar--revenue" ng-style="{height: ((row.netSale / chartMax) * 100) + '%'}"></div>
+                            <div class="bar bar--expense" ng-style="{height: ((row.totalExpenses / chartMax) * 100) + '%'}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-table-card">
+                <p class="detail-table-card__title">Daily Detail</p>
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Net Sale</th>
+                            <th>Purchase</th>
+                            <th>Wastage</th>
+                            <th>Expenses</th>
+                            <th>Salaries</th>
+                            <th>Total Exp</th>
+                            <th>Earnings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="row in saleExpenseRows" ng-class="{'row--loss': row.earnings < 0}">
+                            <td>{{row.dateString}}</td>
+                            <td>PKR {{row.netSale.toFixed(2)}}</td>
+                            <td>PKR {{row.purchase.toFixed(2)}}</td>
+                            <td>PKR {{row.wastage.toFixed(2)}}</td>
+                            <td>PKR {{row.expenses.toFixed(2)}}</td>
+                            <td>PKR {{row.salaries.toFixed(2)}}</td>
+                            <td>PKR {{row.totalExpenses.toFixed(2)}}</td>
+                            <td class="earnings-cell" ng-class="{'earnings-cell--neg': row.earnings < 0}">
+                                PKR {{row.earnings.toFixed(2)}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================== PROFIT & LOSS ===================== -->
+    <div ng-if="view === 'profit-loss'" class="report-detail">
+
+        <div class="report-detail__header">
+            <button class="back-btn" ng-click="backToList()">← Back to reports</button>
+            <h1>Profit & Loss Report</h1>
+        </div>
+
+        <div class="range-tabs">
+            <button ng-repeat="opt in plRangeOptions"
+                    ng-class="{'range-tabs__btn--active': activePlRange === opt.key}"
+                    class="range-tabs__btn"
+                    ng-click="setProfitLossRange(opt.key)">
+                {{opt.label}}
+            </button>
+        </div>
+
+        <p class="loading-text" ng-if="loading">Loading report...</p>
+        <p class="error-text" ng-if="errorMessage">{{errorMessage}}</p>
+
+        <div class="pl-layout" ng-if="!loading && plData">
+
+            <!-- LEFT: SUMMARY BOXES -->
+            <aside class="pl-summary">
+                <div class="pl-box">
+                    <span class="pl-box__label">TOTAL REVENUE</span>
+                    <span class="pl-box__value">{{plData.grossSalesDisplay.toFixed(0)}}</span>
+                    <span class="pl-box__hint">including GST</span>
+                </div>
+                <div class="pl-box">
+                    <span class="pl-box__label">NET SALES</span>
+                    <span class="pl-box__value">{{plData.totalSales.toFixed(0)}}</span>
+                    <span class="pl-box__hint">excl. GST & discounts</span>
+                </div>
+                <div class="pl-box pl-box--cogs">
+                    <span class="pl-box__label">COST OF GOODS SOLD</span>
+                    <span class="pl-box__value">{{plData.totalCostOfSale.toFixed(0)}}</span>
+                    <span class="pl-box__hint">{{plData.totalCostOfSalePercenatge.toFixed(1)}}% of revenue</span>
+                </div>
+                <div class="pl-box pl-box--profit">
+                    <span class="pl-box__label">GROSS PROFIT</span>
+                    <span class="pl-box__value">{{plData.grossPofit.toFixed(0)}}</span>
+                    <span class="pl-box__hint">{{plData.grossProfitPercenatge.toFixed(1)}}% margin</span>
+                </div>
+                <div class="pl-box" ng-class="plNetProfit() < 0 ? 'pl-box--loss' : 'pl-box--profit'">
+                    <span class="pl-box__label">NET PROFIT</span>
+                    <span class="pl-box__value">{{plNetProfit().toFixed(0)}}</span>
+                    <span class="pl-box__hint">{{plData.profitPercenatge.toFixed(1)}}% margin</span>
+                </div>
+            </aside>
+
+            <!-- RIGHT: ITEMIZED BREAKDOWN -->
+            <section class="pl-items">
+                <table class="pl-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Amount</th>
+                            <th>% of Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="pl-row pl-row--section pl-row--revenue">
+                            <td colspan="3">REVENUE</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>Gross Sales (incl. GST)</td>
+                            <td>{{plData.grossSalesDisplay.toFixed(0)}}</td>
+                            <td>{{plData.grossSalesDisplayPercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--section pl-row--cogs">
+                            <td colspan="3">COST OF GOODS SOLD</td>
+                        </tr>
+                        <tr class="pl-row" ng-repeat="section in plData.costSectionDAOList">
+                            <td>{{section.sectionName}}</td>
+                            <td>{{section.cost.toFixed(0)}}</td>
+                            <td>{{section.costPercentage.toFixed(1)}}%</td>
+                        </tr>
+                        <tr class="pl-row pl-row--total">
+                            <td>Total COGS</td>
+                            <td>{{plData.totalCostOfSale.toFixed(0)}}</td>
+                            <td>{{plData.totalCostOfSalePercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--section pl-row--profit">
+                            <td colspan="3">GROSS PROFIT</td>
+                        </tr>
+                        <tr class="pl-row pl-row--highlight">
+                            <td>Gross Profit</td>
+                            <td>{{plData.grossPofit.toFixed(0)}}</td>
+                            <td>{{plData.grossProfitPercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--section pl-row--expenses">
+                            <td colspan="3">OPERATING EXPENSES</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>Salaries</td>
+                            <td>{{plData.salaries.toFixed(0)}}</td>
+                            <td>{{plData.salariesPercenatge.toFixed(1)}}%</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>Discounts Given</td>
+                            <td>{{plData.totalDiscount.toFixed(0)}}</td>
+                            <td>{{plData.totalDiscountPercenatge.toFixed(1)}}%</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>Wastage</td>
+                            <td>{{plData.wastageCost.toFixed(0)}}</td>
+                            <td>{{plData.wastageCostPercenatge.toFixed(1)}}%</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>General Expenses</td>
+                            <td>{{plData.expenses.toFixed(0)}}</td>
+                            <td>{{plData.expensesPercenatge.toFixed(1)}}%</td>
+                        </tr>
+                        <!-- If expenseDetails has itemized entries (e.g. Electricity Bills, Gas Bills),
+                             confirm the exact field names and uncomment/adjust this block: -->
+                        <!--
+                        <tr class="pl-row pl-row--sub" ng-repeat="item in plData.expenseDetails">
+                            <td>{{item.name}}</td>
+                            <td>{{item.amount.toFixed(0)}}</td>
+                            <td>{{item.percentage.toFixed(1)}}%</td>
+                        </tr>
+                        -->
+                        <tr class="pl-row pl-row--total">
+                            <td>Total Operating Expenses</td>
+                            <td>{{plData.totalExpense.toFixed(0)}}</td>
+                            <td>{{plData.totalExpensePercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--section pl-row--pbt">
+                            <td colspan="3">PROFIT BEFORE TAX</td>
+                        </tr>
+                        <tr class="pl-row pl-row--highlight">
+                            <td>Profit Before Tax</td>
+                            <td>{{plData.profitBeforeTax.toFixed(0)}}</td>
+                            <td>{{plData.profitBeforeTaxPercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--section pl-row--tax">
+                            <td colspan="3">TAX</td>
+                        </tr>
+                        <tr class="pl-row">
+                            <td>GST / Sales Tax</td>
+                            <td>{{plData.gst.toFixed(0)}}</td>
+                            <td>{{plData.gstPercenatge.toFixed(1)}}%</td>
+                        </tr>
+
+                        <tr class="pl-row pl-row--net" ng-class="{'pl-row--net-loss': plNetProfit() < 0}">
+                            <td>{{plNetProfit() < 0 ? 'NET LOSS' : 'NET PROFIT'}}</td>
+                            <td>{{plNetProfit().toFixed(0)}}</td>
+                            <td>{{plData.profitPercenatge.toFixed(1)}}%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="reportscontroller.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+    document.body.style.opacity = "1";
+});
+</script>
+
+</body>
+</html>

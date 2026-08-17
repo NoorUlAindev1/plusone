@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="plusoneApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusOne - Confirm your details</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register-style.css">
+    <!-- <link rel="stylesheet" href="summary-style.css"> -->
+</head>
+
+<body ng-controller="SummaryController">
+
+<div class="screen">
+
+    <!-- LEFT PANEL -->
+    <aside class="panel-brand">
+        <div class="panel-brand__grain"></div>
+
+        <div class="panel-brand__top">
+            <div class="logo">
+                <span class="logo__mark">+1</span>
+                <span class="logo__word">PlusOne</span>
+            </div>
+        </div>
+
+        <div class="panel-brand__mid">
+            <p class="eyebrow">Almost there</p>
+            <h1 class="headline">
+                You're one step<br>
+                away from your<br>
+                new workspace
+            </h1>
+            <p class="subhead">
+                Review your details below, then continue to sign in
+                and start running your floor.
+            </p>
+        </div>
+
+        <div class="panel-brand__bottom">
+            <p class="quote">"Built for the floor, not just the back office."</p>
+        </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="panel-form">
+
+        <div class="reg-card">
+
+            <div class="reg-card__logo">
+                <span class="card__logo-mark">+1</span>
+                <span class="card__logo-word">PlusOne</span>
+            </div>
+
+            <h2 class="reg-title">Confirm your details</h2>
+            <p class="reg-subtitle">Please review before you continue.</p>
+
+            <div class="summary-list">
+                <div class="summary-row">
+                    <span class="summary-label">Full name</span>
+                    <span class="summary-value">{{regData.fullName}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Work email</span>
+                    <span class="summary-value">{{regData.email}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Restaurant name</span>
+                    <span class="summary-value">{{regData.businessName}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Phone number</span>
+                    <span class="summary-value">{{regData.phone}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">City</span>
+                    <span class="summary-value">{{regData.city}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Country</span>
+                    <span class="summary-value">{{regData.country}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Business type</span>
+                    <span class="summary-value">{{regData.businessType}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Plan</span>
+                    <span class="summary-value">
+                        {{regData.plan}} <span class="summary-billing">({{regData.billing}})</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="reg-actions reg-actions--end">
+                <button type="button" class="btn btn--primary" ng-click="goToLogin()">Next</button>
+            </div>
+
+        </div>
+
+        <p class="version">© 2026 PlusOne POS</p>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+<script src="summary-controller.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+    document.body.style.opacity = "1";
+});
+</script>
+
+
+
+</body>
+</html>
